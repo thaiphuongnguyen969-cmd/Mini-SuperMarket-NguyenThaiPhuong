@@ -33,9 +33,9 @@
             lblKeyword = new Label();
             lblDesc = new Label();
             txtId = new TextBox();
+            txtKeyword = new TextBox();
             txtCategoryName = new TextBox();
             txtDescription = new TextBox();
-            txtKeyword = new TextBox();
             btnAdd = new Button();
             btnUpdate = new Button();
             btnDelete = new Button();
@@ -66,7 +66,7 @@
             // lblKeyword
             // 
             lblKeyword.AutoSize = true;
-            lblKeyword.Location = new Point(473, 25);
+            lblKeyword.Location = new Point(473, 27);
             lblKeyword.Name = "lblKeyword";
             lblKeyword.Size = new Size(65, 20);
             lblKeyword.TabIndex = 3;
@@ -88,27 +88,29 @@
             txtId.ReadOnly = true;
             txtId.Size = new Size(200, 27);
             txtId.TabIndex = 5;
-            // 
-            // txtCategoryName
-            // 
-            txtCategoryName.Location = new Point(536, 22);
-            txtCategoryName.Name = "txtCategoryName";
-            txtCategoryName.Size = new Size(200, 27);
-            txtCategoryName.TabIndex = 6;
-            // 
-            // txtDescription
-            // 
-            txtDescription.Location = new Point(140, 65);
-            txtDescription.Name = "txtDescription";
-            txtDescription.Size = new Size(200, 27);
-            txtDescription.TabIndex = 7;
+            txtId.TextChanged += btnDelete_Click;
             // 
             // txtKeyword
             // 
-            txtKeyword.Location = new Point(556, 80);
+            txtKeyword.Location = new Point(544, 22);
             txtKeyword.Name = "txtKeyword";
             txtKeyword.Size = new Size(180, 27);
-            txtKeyword.TabIndex = 8;
+            txtKeyword.TabIndex = 6;
+            // 
+            // txtCategoryName
+            // 
+            txtCategoryName.Location = new Point(140, 65);
+            txtCategoryName.Name = "txtCategoryName";
+            txtCategoryName.Size = new Size(200, 27);
+            txtCategoryName.TabIndex = 7;
+            // 
+            // txtDescription
+            // 
+            txtDescription.Location = new Point(544, 83);
+            txtDescription.Name = "txtDescription";
+            txtDescription.Size = new Size(180, 27);
+            txtDescription.TabIndex = 8;
+            txtDescription.TextChanged += txtKeyword_TextChanged;
             // 
             // btnAdd
             // 
@@ -139,7 +141,7 @@
             // 
             // btnLoad
             // 
-            btnLoad.Location = new Point(742, 18);
+            btnLoad.Location = new Point(730, 18);
             btnLoad.Name = "btnLoad";
             btnLoad.Size = new Size(100, 35);
             btnLoad.TabIndex = 12;
@@ -148,7 +150,7 @@
             // 
             // btnSearch
             // 
-            btnSearch.Location = new Point(752, 83);
+            btnSearch.Location = new Point(730, 79);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(90, 35);
             btnSearch.TabIndex = 13;
@@ -177,9 +179,9 @@
             Controls.Add(btnDelete);
             Controls.Add(btnUpdate);
             Controls.Add(btnAdd);
-            Controls.Add(txtKeyword);
             Controls.Add(txtDescription);
             Controls.Add(txtCategoryName);
+            Controls.Add(txtKeyword);
             Controls.Add(txtId);
             Controls.Add(lblDesc);
             Controls.Add(lblKeyword);
@@ -200,9 +202,9 @@
         private Label lblKeyword;
         private Label lblDesc;
         private TextBox txtId;
+        private TextBox txtKeyword;
         private TextBox txtCategoryName;
         private TextBox txtDescription;
-        private TextBox txtKeyword;
         private Button btnAdd;
         private Button btnUpdate;
         private Button btnDelete;

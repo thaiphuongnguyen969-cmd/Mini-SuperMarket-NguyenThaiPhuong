@@ -1,21 +1,41 @@
-﻿# Mini SuperMarket - Buổi 1
+﻿# 🛒 HỆ THỐNG QUẢN LÝ SIÊU THỊ MINI (MINISUPERMARKET SYSTEM)
 
-Sinh viên: Nguyễn Thái Phương - MSSV: ........
+> **Môn học:** Lập trình Ứng dụng .NET Core (Mã môn: 229162)  
+> **Bài thực hành:** Buổi 1 – Xây dựng RESTful Web API (In-Memory) & Kết nối WinForms Client (CRUD)
 
-## Mô tả
-Hệ thống quản lý siêu thị mini gồm 2 project:
-- **MiniSupermarket.API**: ASP.NET Core Web API (.NET 8), CRUD Categories & Customers (In-Memory).
-- **MiniSupermarket.WinForms**: Windows Forms client dùng HttpClient gọi API.
+---
 
-## Cách chạy
-1. Mở file `.sln` bằng Visual Studio 2022.
-2. Configure Startup Projects -> Multiple -> chạy cả API và WinForms.
-3. Sửa port trong `BaseAddress` của WinForms cho khớp port API (xem launchSettings.json).
-4. Nhấn F5.
+## 🏗️ 1. Mô hình Kiến trúc Hệ thống (Client - Server)
+Dự án được tổ chức theo mô hình phân tầng chuẩn mực gồm 2 project độc lập trong cùng một Solution:
+* **`MiniSupermarket.API` (Backend):** Dự án ASP.NET Core Web API (.NET 8.0) chịu trách nhiệm quản lý dữ liệu, xử lý nghiệp vụ và cung cấp các RESTful API chuẩn hóa (GET, POST, PUT, DELETE, Search).
+* **`MiniSupermarket.WinForms` (Frontend Client):** Ứng dụng Windows Forms (.NET 8.0) đóng vai trò giao diện quản lý tại quầy, sử dụng `HttpClient` và `System.Net.Http.Json` để giao tiếp với Web API và hiển thị dữ liệu trực quan lên `DataGridView`.
 
-## Chức năng
-- Quản lý nhóm hàng: Xem, Thêm, Sửa, Xóa, Tìm kiếm.
-- Quản lý khách hàng: Xem, Thêm, Sửa, Xóa, Tìm kiếm theo tên/SĐT, chặn trùng SĐT (409).
+---
 
-## Hình ảnh
-(Chèn ảnh chụp Swagger và giao diện WinForms)
+## 🛠️ 2. Công nghệ & Công cụ Sử dụng
+* **Ngôn ngữ lập trình:** C# (.NET 8.0)
+* **Backend:** ASP.NET Core Web API, Controllers, In-Memory Data, LINQ
+* **Frontend:** Windows Forms App (.NET 8.0), `System.Net.Http.Json`
+* **Kiểm thử API:** Swagger UI (`Swashbuckle.AspNetCore`)
+* **Môi trường phát triển:** Visual Studio 2022 / 2026
+
+---
+
+## 📂 3. Cấu trúc Solution & Các phân hệ đã hoàn thành
+```text
+Mini-SuperMarket-hotensinhvien/
+│
+├── MiniSupermarket.API/                # Dự án Backend Web API
+│   ├── Models/
+│   │   ├── Category.cs                 # Thực thể Nhóm hàng hóa
+│   │   └── Customer.cs                 # Thực thể Khách hàng thân thiết
+│   ├── Controllers/
+│   │   ├── CategoriesController.cs     # API CRUD & Tìm kiếm Nhóm hàng
+│   │   └── CustomersController.cs      # API CRUD, Tìm kiếm & Kiểm tra trùng SĐT
+│   └── Program.cs                      # Cấu hình dịch vụ & Swagger UI
+│
+├── MiniSupermarket.WinForms/           # Dự án Frontend Windows Forms
+│   ├── FormCategoryManagement.cs       # Giao diện Quản lý Nhóm hàng (CRUD & Search)
+│   └── FormCustomerManagement.cs       # Giao diện Quản lý Khách hàng (CRUD & Search)
+│
+└── README.md                           # Tài liệu mô tả dự án
