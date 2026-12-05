@@ -39,3 +39,5 @@ Mini-SuperMarket-hotensinhvien/
 │   └── FormCustomerManagement.cs       # Giao diện Quản lý Khách hàng (CRUD & Search)
 │
 └── README.md                           # Tài liệu mô tả dự án
+MSSV 2124110329
+Tên Nguyễn Thái Phương
